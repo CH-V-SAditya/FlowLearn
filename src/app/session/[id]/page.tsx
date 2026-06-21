@@ -230,10 +230,10 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                     className="w-full"
                   >
                     <div className="mb-12">
-                      <ExpandableSection title="Overview" content={phase1Data?.overview || "No overview available."} />
-                      {phase1Data?.key_points?.map((pt: string, idx: number) => (
-                        <ExpandableSection key={idx} title={`Key Point ${idx + 1}`} content={pt} />
-                      ))}
+                      <ExpandableSection title="What is it?" content={phase1Data?.what || phase1Data?.overview || "No data available."} />
+                      <ExpandableSection title="Why use it?" content={phase1Data?.why || (phase1Data?.key_points ? phase1Data.key_points[0] : "No data available.")} />
+                      <ExpandableSection title="Where is it used?" content={phase1Data?.where || (phase1Data?.key_points ? phase1Data.key_points[1] : "No data available.")} />
+                      <ExpandableSection title="How it works" content={phase1Data?.how || "No data available."} />
                     </div>
                     
                     {phase1Data.mcqs && phase1Data.mcqs.length > 0 && (

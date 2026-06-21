@@ -67,8 +67,10 @@ Generate a comprehensive learning module for the concept.
 REQUIRED RESPONSE FORMAT (STRICT JSON)
 {
   "phase1": {
-    "overview": "string (what is it, 2-3 lines)",
-    "key_points": ["string (why and where it is used)", "string (how it works)"]
+    "what": "string (what is it)",
+    "why": "string (why use it)",
+    "where": "string (where is it used)",
+    "how": "string (how it works)"
   },
   "phase2": {
     "steps": ["string (step 1)", "string (step 2)"],
