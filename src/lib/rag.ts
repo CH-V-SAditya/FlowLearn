@@ -87,7 +87,7 @@ export async function runRAG(query: string): Promise<string> {
     const urls = searchResults.organic.slice(0, 3).map((r: any) => r.link);
     
     const pages = await Promise.allSettled(
-      urls.slice(0, 2).map(url => fetchAndExtract(url))
+      urls.slice(0, 2).map((url: string) => fetchAndExtract(url))
     );
     
     let allChunks: {text: string, url: string}[] = [];

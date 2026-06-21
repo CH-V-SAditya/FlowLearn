@@ -225,7 +225,7 @@ export default function Phase3Block({ concept, initialData, onDataFetched, onCom
                 type="text" 
                 value={userAnswer}
                 onChange={(e) => setUserAnswer(e.target.value)}
-                disabled={feedback === 'correct' || isSimplifying || feedback === 'reveal'}
+                disabled={feedback === 'correct' || isSimplifying}
                 placeholder="Type your answer..."
                 className={`flex-1 bg-black/20 border rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none transition-all duration-200 
                   ${feedback === 'correct' ? 'border-green-500 bg-green-500/10' : 
@@ -234,7 +234,7 @@ export default function Phase3Block({ concept, initialData, onDataFetched, onCom
               />
               <button 
                 type="submit"
-                disabled={!userAnswer.trim() || feedback === 'correct' || isSimplifying || feedback === 'reveal'}
+                disabled={!userAnswer.trim() || feedback === 'correct' || isSimplifying}
                 className="bg-purple-accent hover:bg-purple-accent/90 text-white font-medium rounded-xl px-8 py-4 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_15px_rgba(139,92,246,0.3)] whitespace-nowrap"
               >
                 {isSimplifying ? (

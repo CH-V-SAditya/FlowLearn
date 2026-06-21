@@ -17,11 +17,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       if (!user) {
         router.push('/login');
       } else {
-        supabase.from('sessions')
-          .select('*')
-          .eq('user_id', user.id)
-          .order('created_at', { ascending: false })
-          .then(({ data, error }) => {
+        const fetchSessions = async () => {
+          try {
+            const { data, error } = await supabase.from('sessions')
+              .select('*')
+              .eq('user_id', user.id)
+              .order('created_at', { ascending: false });
+
             if (error) {
               console.error("Supabase fetch error:", error);
             }
@@ -36,10 +38,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 data: d.data
               })));
             }
-          })
-          .finally(() => {
+          } finally {
             setIsHydrated(true);
-          });
+          }
+        };
+        fetchSessions();
       }
     });
   }, [router, setSessions]);
