@@ -273,35 +273,14 @@ export default function SessionPage({ params }: { params: Promise<{ id: string }
                       
                       <InfographicEngine chart={phase2Data?.mermaid || ''} fallbackSteps={phase2Data?.steps || []} />
                       
-                      <div className="flex gap-4 mt-12 w-full max-w-lg justify-between">
-                        <button 
-                          onClick={() => setCurrentFlowStep(Math.max(0, currentFlowStep - 1))}
-                          disabled={currentFlowStep === 0}
-                          className="bg-white/5 hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium rounded-xl px-6 py-3 transition-colors border border-white/10"
-                        >
-                          ← Previous Step
-                        </button>
-                        
-                        {currentFlowStep < (phase2Data?.steps?.length || 0) - 1 ? (
-                          <motion.button 
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            onClick={() => setCurrentFlowStep(currentFlowStep + 1)}
-                            className="bg-purple-accent hover:bg-purple-accent/90 text-white font-bold rounded-xl px-6 py-3 shadow-[0_0_15px_rgba(139,92,246,0.3)]"
-                          >
-                            Next Step →
-                          </motion.button>
-                        ) : (
-                          <motion.button 
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            onClick={() => setPhase(3)}
-                            className="bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl px-6 py-3 shadow-[0_0_15px_rgba(34,197,94,0.3)]"
-                          >
-                            Continue to Phase 3 →
-                          </motion.button>
-                        )}
-                      </div>
+                      <motion.button 
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setPhase(3)}
+                        className="mt-12 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl px-8 py-4 shadow-[0_0_15px_rgba(34,197,94,0.3)]"
+                      >
+                        Continue to Phase 3 →
+                      </motion.button>
                     </div>
                   </motion.div>
                 )}
